@@ -72,6 +72,11 @@ export default function ContactMe() {
                 href: "mailto:zivsxdev@gmail.com",
               },
               {
+                label: "Phone",
+                val: "+91 9407921078",
+                href: "tel:+919407921078",
+              },
+              {
                 label: "Insta",
                 val: "abe_sssaaiiff",
                 href: "https://www.instagram.com/abe_sssaaiiff/",
@@ -82,7 +87,7 @@ export default function ContactMe() {
                 val: "zivsxdev",
                 href: "https://leetcode.com/u/zivsxdev/",
               },
-              { label: "Location", val: "Raipur, Chhattisgarh, India" },
+              { label: "Location", val: "Korea, Chhattisgarh, India" },
             ].map(({ label, val, href }) => (
               <div
                 key={label}

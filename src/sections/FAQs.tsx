@@ -6,31 +6,31 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 const faqs = [
   {
     q: "What are you currently focused on?",
-    a: "I'm currently doing hands-on SAP ABAP development training — building ALV reports, SmartForms, RFC-enabled function modules, and BAPI integrations in an SAP HANA environment. Alongside that I continue building full-stack web applications with Next.js, React, TypeScript, and Node.js.",
+    a: "I'm currently in hands-on SAP ABAP Development Training — building Classical, Interactive, and ALV reports, Module Pool (Dynpro) applications, SmartForms, Data Dictionary (DDIC) objects, and RFC-enabled function modules using Open SQL on SAP HANA, alongside S/4HANA concepts like CDS Views, RAP, OData services, and IDoc integration.",
   },
   {
     q: "What is your SAP ABAP experience?",
-    a: "I have built 15+ Z-programs covering Classical, Interactive, and ALV report types with drill-down navigation and PFSTATUS customization. I have also implemented SmartForms with custom print programs, and built RFC-enabled function modules for Sales Order (VBAK/VBAP) and Purchasing (BKPF) data — validated end-to-end for data integrity.",
+    a: "I built AutoServe, an end-to-end Module Pool application (custom ZSVC_* DDIC tables, Dynpro screens 0100–0400, Table Control, ALV Job List with double-click navigation, Lock Object EZSVC_JOB, T-code ZSVC, and GST invoice output), automated SAP MM Purchase Order printouts with SmartForms and custom driver programs, and created RFC-enabled function modules for Sales Order (VBAK/VBAP) and financial document (BKPF) data.",
   },
   {
     q: "What is your full-stack development background?",
-    a: "I hold an AlmaBetter Full Stack Development certification (2025) and have built production-grade projects including an AI-powered social media automation platform, an AI resume analyzer with ATS scoring, and a grocery delivery platform — using React, Next.js, Node.js, Express, PostgreSQL, MongoDB, and various AI APIs.",
+    a: "I hold an AlmaBetter Full Stack Development certification (2025) and am a self-taught full-stack developer working with React, Next.js, Node.js, TypeScript, JavaScript, Python, SQL, REST APIs, and JWT — including projects like AI Resume Analyzer, ZIVSXSEO, and a Social Media Automation Platform.",
   },
   {
     q: "How did you transition from Automotive to Tech?",
-    a: "While working as an Automotive Business Operations Executive at Khush Automobiles from 2022 to 2025 — managing dealership operations, sales, and inventory — I completed the AlmaBetter Full Stack certification concurrently. That combination of business operations experience and engineering skills is something I bring into every technical role.",
+    a: "While working as an Operations Executive at Khush Automobiles (family-owned dealership) from 2022 to 2025 — managing sales, inventory, client relationships, and team coordination — I gained direct exposure to order-to-delivery and stock processes (the business context behind SAP SD and MM) while completing my Full Stack Development certification alongside work.",
   },
   {
     q: "What AI tools and APIs have you worked with?",
-    a: "I have integrated OpenAI API, Claude API, and Puter.js AI into real projects. My AI resume analyzer delivers ATS optimization scores with sub-1-second processing, and my social media automation platform uses AI for content generation. I also actively use prompt engineering as part of my development workflow.",
+    a: "I have integrated Puter.js AI, Gemini AI, and modern AI APIs into full-stack web applications — including an AI Resume Analyzer that parses PDF resumes and returns ATS scores and keyword-gap suggestions.",
   },
   {
     q: "What does your TCS NQT score reflect?",
-    a: "I scored 1955.84 out of 3000 (65%) on the TCS iON National Qualifier Test for IT in February 2026, with 66.5% in Advanced Quantitative Reasoning and 57% in Python. It reflects a solid foundation in problem solving and logical reasoning that I continue to build on.",
+    a: "I scored 1955.84 out of 3000 (65%) on the TCS iON National Qualifier Test (NQT) — IT in 2026, reflecting a solid foundation in problem solving, programming, and analytical reasoning.",
   },
   {
     q: "Are you open to opportunities?",
-    a: "Yes — I am actively targeting SAP ABAP Developer roles where I can apply my ABAP training alongside my full-stack and business operations background. I am also open to full-stack engineering roles. You can reach me at zivsxdev@gmail.com or +91 9407921078.",
+    a: "Yes — I am actively targeting entry-level SAP ABAP Developer roles where I can apply my ABAP, S/4HANA, and HANA skills alongside my full-stack and business operations background. You can reach me at zivsxdev@gmail.com or +91 9407921078.",
   },
 ];
 

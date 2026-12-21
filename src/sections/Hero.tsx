@@ -165,8 +165,8 @@ export default function Hero() {
                 textAlign: "right",
               }}
             >
-              SAP ABAP and FrontEnd Developer — building fast,
-            purposeful digital products from Chhattisgarh, India.
+              SAP ABAP Developer (S/4HANA, CDS, RAP, OData &amp; IDoc) &amp;
+              Full-Stack Developer from Chhattisgarh, India.
             </p>
             <motion.a href="#projects" style={linkStyle}>
               View Work
@@ -195,8 +195,8 @@ export default function Hero() {
               maxWidth: "280px",
             }}
           >
-            Building digital experiences at the intersection of clean code and
-            considered design.
+            SAP ABAP Developer (S/4HANA, CDS, RAP, OData &amp; IDoc) &amp;
+            Full-Stack Developer from Chhattisgarh, India.
           </p>
           <motion.a href="#projects" style={linkStyle}>
             View Work
@@ -219,7 +219,7 @@ export default function Hero() {
           paddingTop: "1rem",
         }}
       >
-        {["SAP ABAP", "FrontEnd Dev", "Trader", "Creative Tech"].map(
+        {["SAP ABAP", "S/4HANA · RAP", "Full-Stack Dev", "Creative Tech"].map(
           (label) => (
             <span key={label} className="label-sm" style={{ opacity: 0.45 }}>
               {label}

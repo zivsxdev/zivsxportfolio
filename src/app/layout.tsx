@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "zivsxdev",
-  description: "Full-stack developer & creative technologist",
+  description: "SAP ABAP Developer | S/4HANA | CDS, RAP, OData & IDoc · Full-Stack Developer",
    icons: {
     icon: "/icon.jpg",
   },

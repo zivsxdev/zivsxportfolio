@@ -58,7 +58,7 @@ export default function Intro() {
             Taukil Ahmed
           </p>
           <p className="label-sm" style={{ opacity: 0.45, marginBottom: "1.25rem" }}>
-            SAP ABAP Developer · Frontend Engineer
+            SAP ABAP Developer | S/4HANA | CDS, RAP, OData &amp; IDoc
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
@@ -83,38 +83,34 @@ export default function Intro() {
         {/* Col 2: Bio + experience + education */}
         <motion.div {...fade(0.1)}>
           <p style={{ fontSize: "clamp(0.82rem, 2vw, 0.95rem)", lineHeight: 1.75, opacity: 0.72, marginBottom: "2.5rem" }}>
-            SAP ABAP Developer with hands-on training in report development, SmartForms, and RFC/BAPI integration,
-            backed by a full-stack engineering foundation in React, Next.js, Node.js, and TypeScript. Brings three years
-            of operations leadership from the automotive industry into enterprise SAP environments — combining fast
-            technical ramp-up with proven business execution.
+            Entry-level SAP ABAP Developer with hands-on training in Classical, Interactive and ALV reports,
+            Module Pool (Dynpro) programming, SmartForms, Data Dictionary (DDIC) and RFC-enabled function modules,
+            using Open SQL on SAP HANA with SAP MM and SD data (Purchase Orders, Sales Orders, financial documents).
+            Familiar with S/4HANA development concepts: CDS Views, RAP, OData services and IDoc integration.
+            Built AutoServe, an end-to-end Module Pool application, and a SmartForms Purchase Order print automation.
+            Self-taught full-stack developer (React, Next.js, Node.js, TypeScript, Python). TCS iON NQT (IT) score: 1955.84 / 3000.
           </p>
 
           <Section label="EXPERIENCE">
             {[
               {
-                role: "SAP ABAP Development Training",
-                co: "Remote — Noida",
-                period: "May 2026 — Ongoing",
+                role: "SAP ABAP Developer Trainee",
+                co: "SAP ABAP Development Training (Remote, Noida)",
+                period: "May 2026 — Present",
                 points: [
-                  "ALV, Classical & Interactive reports on Purchase Order data",
-                  "SmartForms with custom print programs and TOP includes",
-                  "RFC-enabled function modules for VBAK/VBAP & BKPF data",
+                  "Developed Classical, Interactive and ALV reports using ABAP and DDIC objects, with Open SQL queries on SAP HANA for SAP MM Purchase Order data.",
+                  "Automated Purchase Order printouts by building SmartForms with custom print (driver) programs and TOP includes, removing manual formatting steps.",
+                  "Created RFC-enabled function modules and function groups for Sales Order (VBAK/VBAP) and financial document (BKPF) data, enabling remote system-to-system data exchange.",
                 ]
               },
               {
-                role: "Automotive Business Operations Executive",
-                co: "Khush Automobiles",
+                role: "Operations Executive",
+                co: "Khush Automobiles (family-owned dealership)",
                 period: "2022 — 2025",
                 points: [
-                  "End-to-end dealership ops — sales, inventory, team coordination",
-                  "Completed AlmaBetter Full Stack certification concurrently",
+                  "Handled day-to-day dealership operations including sales, inventory management, client relationships and team coordination over three years.",
+                  "Gained direct exposure to order-to-delivery and stock processes, the business context behind SAP SD and MM, while completing a Full Stack Development certification alongside work.",
                 ]
-              },
-              {
-                role: "Independent Trader",
-                co: "Self-directed",
-                period: "2021 — Ongoing",
-                points: []
               },
             ].map(({ role, co, period, points }) => (
               <div key={role} style={{ marginBottom: "1.5rem" }}>
@@ -130,17 +126,17 @@ export default function Intro() {
             ))}
           </Section>
 
-          <Section label="EDUCATION">
+          <Section label="EDUCATION & CERTIFICATIONS">
             {[
-              { degree: "B.Tech — Mechanical Engineering", inst: "VEC Ambikapur (CSVTU)",  },
+              { degree: "B.Tech, Mechanical Engineering", inst: "Vishwavidyalaya Engineering College (VEC), Ambikapur, CG" },
+              { degree: "SAP ABAP Development Training", inst: "Reports, Module Pool, SmartForms, RFC/BAPI, HANA", year: "2026 — Ongoing" },
+              { degree: "TCS iON National Qualifier Test (NQT) — IT", inst: "Score: 1955.84 / 3000 (65%)", year: "2026" },
               { degree: "Full Stack Development Certification", inst: "AlmaBetter", year: "2025" },
-              { degree: "SAP ABAP Development Training", inst: "Remote — Noida", year: "2026 (Ongoing)" },
-              { degree: "TCS iON NQT — IT", inst: "Score: 1955.84 / 3000 (65%)", year: "Feb 2026" },
             ].map(({ degree, inst, year }) => (
               <div key={degree} style={{ marginBottom: "1rem" }}>
                 <p style={{ fontWeight: 700, fontSize: "0.83rem" }}>{degree}</p>
                 <p style={{ fontSize: "0.73rem", opacity: 0.52 }}>{inst}</p>
-                <p className="label-sm" style={{ opacity: 0.3, marginTop: "0.1rem" }}>{year}</p>
+                {year && <p className="label-sm" style={{ opacity: 0.3, marginTop: "0.1rem" }}>{year}</p>}
               </div>
             ))}
           </Section>
@@ -156,57 +152,74 @@ export default function Intro() {
 
         {/* Col 3: Skills + tools */}
         <motion.div {...fade(0.15)}>
-          <Section label="SAP SKILLS">
+          <Section label="SAP ABAP & S/4HANA SKILLS">
             {[
-              "ABAP Programming",
-              "Data Dictionary",
-              "Internal Tables & Work Areas",
-              "ALV / Classical / Interactive Reports",
-              "Module Pool Programming",
-              "SmartForms & Print Programs",
-              "BAPIs / Function Modules",
-              "RFC Integration",
-              "SAP HANA SQL Queries",
-            ].map((skill) => (
-              <div key={skill} style={{
-                display: "flex", justifyContent: "space-between", alignItems: "center",
-                borderBottom: "1px solid rgba(13,13,13,0.09)", padding: "0.5rem 0",
+              {
+                cat: "SAP ABAP Core",
+                items: "ABAP Programming, ABAP Workbench (Object Navigator), Internal Tables, Work Areas, Open SQL, Modularization (FORM Routines, Function Modules, Include Programs), Selection Screens, ABAP Debugger, Custom Z-Development",
+              },
+              {
+                cat: "S/4HANA & Modern ABAP",
+                items: "Core Data Services (CDS Views, Annotations, Associations), RAP, OData Services (SEGW / Gateway), ABAP Development Tools (Eclipse), ABAP on HANA, Code Pushdown",
+              },
+              {
+                cat: "IDoc & Integration",
+                items: "IDoc (Inbound / Outbound, Basic Types, Message Types, Partner Profiles, WE02, WE19, WE20, BD87), RFC, BAPI, RFC-enabled Function Modules, Function Groups",
+              },
+              {
+                cat: "Reports",
+                items: "Classical Reports, Interactive Reports (Drill-down), ALV Reports, Event Handling, PF-STATUS / GUI Status",
+              },
+              {
+                cat: "Data Dictionary (DDIC)",
+                items: "Tables, Structures, Data Elements, Domains, Views, Search Helps, Lock Objects, Custom Z-Tables",
+              },
+              {
+                cat: "Module Pool Programming",
+                items: "Dynpro Screens, Screen Painter, PBO/PAI, Table Control, Screen Validation, Transaction Codes",
+              },
+              {
+                cat: "Forms",
+                items: "SmartForms, Print (Driver) Programs, TOP Includes",
+              },
+              {
+                cat: "SAP Modules & Concepts",
+                items: "SAP MM (Purchasing), SAP SD (Sales & Distribution), RICEF Objects (Reports, Interfaces, Conversions, Enhancements, Forms)",
+              },
+            ].map(({ cat, items }) => (
+              <div key={cat} style={{
+                borderBottom: "1px solid rgba(13,13,13,0.09)", padding: "0.55rem 0",
               }}>
-                <span style={{ fontSize: "0.78rem" }}>{skill}</span>
+                <p style={{ fontSize: "0.76rem", fontWeight: 700, marginBottom: "0.2rem" }}>{cat}</p>
+                <p style={{ fontSize: "0.7rem", opacity: 0.62, lineHeight: 1.55 }}>{items}</p>
               </div>
             ))}
           </Section>
 
-          <Section label="FRONTEND SKILLS">
+          <Section label="SAP HANA & TOOLS">
             {[
-              "Python",
-              "Next.js / React",
-              "JavaScript",
-              "Node.js / Express",
-              "TailwindCSS",
-              "REST & GraphQL APIs",
-              "OpenAI / Claude / Puter.js AI",
-              "Prompt Engineering",
-            ].map((skill) => (
-              <div key={skill} style={{
-                display: "flex", justifyContent: "space-between", alignItems: "center",
-                borderBottom: "1px solid rgba(13,13,13,0.09)", padding: "0.5rem 0",
-              }}>
-                <span style={{ fontSize: "0.78rem" }}>{skill}</span>
-              </div>
-            ))}
-          </Section>
-
-          <Section label="TOOLS">
-            {[
-              "VS Code — Advanced",
-              "GitHub — Advanced",
-              "Vercel / Netlify",
-              "Postman",
-              "Figma — Intermediate",
-              "JWT Auth",
+              "SAP HANA (SQL, ABAP on HANA)",
+              "SAP GUI — SE11, SE37, SE38, SE51, SE80, SE93, SMARTFORMS",
+              "ABAP Development Tools (Eclipse)",
+              "Git / GitHub · Postman · VS Code",
             ].map((t) => (
-              <p key={t} style={{ fontSize: "0.73rem", opacity: 0.58, marginBottom: "0.3rem" }}>{t}</p>
+              <p key={t} style={{ fontSize: "0.73rem", opacity: 0.62, marginBottom: "0.3rem", lineHeight: 1.5 }}>{t}</p>
+            ))}
+          </Section>
+
+          <Section label="OTHER TECHNOLOGIES">
+            {[
+              "Python · SQL",
+              "JavaScript · TypeScript",
+              "React · Next.js · Node.js",
+              "REST APIs · JWT",
+            ].map((skill) => (
+              <div key={skill} style={{
+                display: "flex", justifyContent: "space-between", alignItems: "center",
+                borderBottom: "1px solid rgba(13,13,13,0.09)", padding: "0.45rem 0",
+              }}>
+                <span style={{ fontSize: "0.76rem" }}>{skill}</span>
+              </div>
             ))}
           </Section>
 
