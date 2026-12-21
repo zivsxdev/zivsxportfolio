@@ -1,16 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
+import { ScrollRule, EXPO_EASE } from "@/components/MotionPrimitives";
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: "2rem" }}>
-      <p className="label-sm" style={{
-        opacity: 0.38, marginBottom: "0.85rem",
-        borderTop: "1px solid rgba(13,13,13,0.13)", paddingTop: "0.7rem",
-      }}>
+      <ScrollRule opacity={0.14} style={{ marginBottom: "0.7rem" }} />
+      <p className="label-sm" style={{ opacity: 0.38, marginBottom: "0.85rem" }}>
         {label}
       </p>
       {children}
@@ -19,13 +18,20 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 }
 
 export default function Intro() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-8%" });
 
+  const { scrollYProgress: photoProgress } = useScroll({
+    target: photoRef,
+    offset: ["start end", "end start"],
+  });
+  const photoY = useTransform(photoProgress, [0, 1], ["-6%", "6%"]);
+
   const fade = (delay: number) => ({
-    initial: { opacity: 0, y: 28 },
-    animate: inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 },
-    transition: { duration: 0.75, delay },
+    initial: { opacity: 0, y: 32 },
+    animate: inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 },
+    transition: { duration: 0.85, delay, ease: EXPO_EASE },
   });
 
   return (
@@ -44,15 +50,34 @@ export default function Intro() {
       >
         {/* Col 1: Photo + contact */}
         <motion.div {...fade(0.05)}>
-          <div className="img-zoom" style={{
-            width: "100%", maxWidth: "320px",
-            aspectRatio: "3/4", overflow: "hidden",
-            marginBottom: "1.5rem", background: "#d5d2cd",
-            position: "relative",
-          }}>
-            <Image src="/hero-img4.jpg" alt="Taukil Ahmed" fill
-              style={{ objectFit: "cover", filter: "grayscale(20%)" }} />
-          </div>
+          <motion.div
+            ref={photoRef}
+            className="img-zoom"
+            initial={{ clipPath: "inset(14% 0% 0% 0%)", opacity: 0 }}
+            animate={
+              inView
+                ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
+                : { clipPath: "inset(14% 0% 0% 0%)", opacity: 0 }
+            }
+            transition={{ duration: 1.05, ease: EXPO_EASE }}
+            style={{
+              width: "100%", maxWidth: "320px",
+              aspectRatio: "3/4", overflow: "hidden",
+              marginBottom: "1.5rem", background: "#d5d2cd",
+              position: "relative",
+            }}
+          >
+            <motion.div
+              style={{
+                position: "absolute",
+                inset: "-8% 0",
+                y: photoY,
+              }}
+            >
+              <Image src="/hero-img4.jpg" alt="Taukil Ahmed" fill
+                style={{ objectFit: "cover", filter: "grayscale(20%)" }} />
+            </motion.div>
+          </motion.div>
 
           <p style={{ fontSize: "1.3rem", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: "0.2rem" }}>
             Taukil Ahmed

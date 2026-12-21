@@ -2,11 +2,22 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { RevealLine, ScrollRule, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 export default function ContactMe() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-10%" });
   const [hovering, setHovering] = useState(false);
+
+  const handleBackToTop = () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const lenis = (window as any).__lenis;
+    if (lenis && typeof lenis.scrollTo === "function") {
+      lenis.scrollTo(0, { duration: 1.5 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <section
@@ -16,13 +27,13 @@ export default function ContactMe() {
         padding: "clamp(3rem, 8vw, 6rem) var(--pad) clamp(5rem, 12vw, 10rem)",
         maxWidth: "1400px",
         margin: "0 auto",
-        borderTop: "1px solid rgba(13,13,13,0.1)",
       }}>
+      <ScrollRule opacity={0.12} style={{ marginBottom: "clamp(2.5rem, 6vw, 4rem)" }} />
       <motion.p
         className="label-sm"
         initial={{ opacity: 0, y: 12 }}
         animate={inView ? { opacity: 0.38, y: 0 } : {}}
-        transition={{ duration: 0.7 }}
+        transition={{ duration: 0.7, ease: EXPO_EASE }}
         style={{ marginBottom: "clamp(2.5rem, 7vw, 5rem)" }}>
         — LET&apos;S TALK
       </motion.p>
@@ -31,21 +42,17 @@ export default function ContactMe() {
       <div
         style={{ display: "flex", flexDirection: "column", gap: "3rem" }}
         className="md:!grid md:!grid-cols-2 md:!gap-24 md:!items-end">
-        {/* Big blurred heading */}
+        {/* Big masked + interactive blur heading */}
         <motion.h2
           className="display-xl"
-          initial={{ filter: "blur(30px)", opacity: 0 }}
-          animate={inView ? { filter: "blur(0px)", opacity: 1 } : {}}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           onHoverStart={() => setHovering(true)}
           onHoverEnd={() => setHovering(false)}
           style={{
-            filter: hovering ? "blur(8px)" : "blur(0px)",
-            transition: "filter 0.5s ease",
+            filter: hovering ? "blur(6px)" : "blur(0px)",
+            transition: "filter 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
           }}>
-          say
-          <br />
-          hello.
+          <RevealLine trigger={inView} delay={0.05} duration={1.0}>say</RevealLine>
+          <RevealLine trigger={inView} delay={0.18} duration={1.0}>hello.</RevealLine>
         </motion.h2>
 
         {/* Contact details */}
@@ -127,22 +134,27 @@ export default function ContactMe() {
               </div>
             ))}
           </div>
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            style={{
-              display: "inline-block",
-              fontSize: "0.62rem",
-              fontWeight: 700,
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "var(--paper)",
-              background: "var(--ink)",
-              padding: "0.85rem 2rem",
-              border: "none",
-              cursor: "pointer",
-            }}>
-            Back To Top ↑
-          </button>
+          <Magnetic strength={0.25}>
+            <motion.button
+              onClick={handleBackToTop}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.25, ease: EXPO_EASE }}
+              style={{
+                display: "inline-block",
+                fontSize: "0.62rem",
+                fontWeight: 700,
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                color: "var(--paper)",
+                background: "var(--ink)",
+                padding: "0.85rem 2rem",
+                border: "none",
+                cursor: "pointer",
+              }}>
+              Back To Top ↑
+            </motion.button>
+          </Magnetic>
         </motion.div>
       </div>
     </section>

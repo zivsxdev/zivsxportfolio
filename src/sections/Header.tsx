@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 const navLinks = [
   { label: "Work", href: "#projects" },
@@ -53,22 +54,23 @@ export default function Header() {
         {/* Desktop nav — visible md and above */}
         <nav style={{ display: "flex", gap: "2rem", alignItems: "center" }}>
           {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              style={{
-                fontSize: "0.68rem", fontWeight: 500,
-                letterSpacing: "0.15em", textTransform: "uppercase",
-                color: "var(--ink)", textDecoration: "none",
-                opacity: 0.6, transition: "opacity 0.2s ease",
-                display: "none",
-              }}
-              className="md:!inline-block"
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.6")}
-            >
-              {link.label}
-            </a>
+            <Magnetic key={link.label} strength={0.22} className="hidden md:!inline-block">
+              <a
+                href={link.href}
+                className="link-sweep"
+                style={{
+                  fontSize: "0.68rem", fontWeight: 500,
+                  letterSpacing: "0.15em", textTransform: "uppercase",
+                  color: "var(--ink)", textDecoration: "none",
+                  opacity: 0.65, transition: "opacity 0.25s ease",
+                  padding: "0.25rem 0.1rem",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
+                onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.65")}
+              >
+                {link.label}
+              </a>
+            </Magnetic>
           ))}
 
           {/* Hamburger — visible below md */}
@@ -126,7 +128,7 @@ export default function Header() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 12 }}
-                transition={{ delay: i * 0.06, duration: 0.35 }}
+                transition={{ delay: i * 0.06, duration: 0.45, ease: EXPO_EASE }}
                 onClick={() => setMenuOpen(false)}
                 style={{
                   fontSize: "clamp(2rem, 10vw, 3.5rem)",

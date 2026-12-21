@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import dynamic from "next/dynamic";
+import { RevealLine, ScrollRule, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 const GitHubCalendar = dynamic(
   () => import("react-github-calendar"),
@@ -16,12 +17,12 @@ export default function GitHubStats() {
     <section ref={ref} style={{
       padding: "clamp(3rem, 8vw, 4rem) var(--pad) clamp(4rem, 10vw, 8rem)",
       maxWidth: "1400px", margin: "0 auto",
-      borderTop: "1px solid rgba(13,13,13,0.1)",
     }}>
+      <ScrollRule opacity={0.12} style={{ marginBottom: "clamp(2.5rem, 6vw, 4rem)" }} />
       <motion.p className="label-sm"
         initial={{ opacity: 0, y: 12 }}
         animate={inView ? { opacity: 0.38, y: 0 } : {}}
-        transition={{ duration: 0.7 }}
+        transition={{ duration: 0.7, ease: EXPO_EASE }}
         style={{ marginBottom: "clamp(2rem, 6vw, 4rem)" }}>
         — CONTRIBUTIONS
       </motion.p>
@@ -33,23 +34,27 @@ export default function GitHubStats() {
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
+          transition={{ duration: 0.85, ease: EXPO_EASE }}>
           <h2 className="display-md" style={{ marginBottom: "1.25rem" }}>
-            GitHub<br />Activity
+            <RevealLine trigger={inView} delay={0.05}>GitHub</RevealLine>
+            <RevealLine trigger={inView} delay={0.14}>Activity</RevealLine>
           </h2>
           <p style={{ fontSize: "clamp(0.75rem, 2vw, 0.8rem)", opacity: 0.52, lineHeight: 1.7, maxWidth: "320px" }}>
             Consistent contributions across open-source projects, personal experiments, and client work.
           </p>
           <div style={{ marginTop: "1.75rem" }}>
-            <a href="https://github.com/zivsxdev" target="_blank" rel="noopener noreferrer"
-              style={{
-                fontSize: "0.62rem", fontWeight: 600,
-                letterSpacing: "0.18em", textTransform: "uppercase",
-                color: "var(--ink)", textDecoration: "none",
-                borderBottom: "1px solid var(--ink)", paddingBottom: "2px",
-              }}>
-              @zivsxdev →
-            </a>
+            <Magnetic strength={0.25}>
+              <a href="https://github.com/zivsxdev" target="_blank" rel="noopener noreferrer"
+                className="link-sweep"
+                style={{
+                  fontSize: "0.62rem", fontWeight: 600,
+                  letterSpacing: "0.18em", textTransform: "uppercase",
+                  color: "var(--ink)", textDecoration: "none",
+                  borderBottom: "1px solid var(--ink)", paddingBottom: "2px",
+                }}>
+                @zivsxdev →
+              </a>
+            </Magnetic>
           </div>
         </motion.div>
 

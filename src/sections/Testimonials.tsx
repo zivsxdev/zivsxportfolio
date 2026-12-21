@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring, useTransform, useScroll, useVelocity } from "framer-motion";
+import { RevealLine } from "@/components/MotionPrimitives";
 
 const testimonials = [
   {
@@ -51,6 +52,7 @@ function TestimonialCard({ t, i, inView }: { t: typeof testimonials[0]; i: numbe
 
   return (
     <motion.div
+      data-cursor-label="FLIP"
       initial={{ opacity: 0, y: 60, filter: "blur(12px)" }}
       animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
       transition={{ duration: 0.9, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
@@ -200,6 +202,11 @@ function TestimonialCard({ t, i, inView }: { t: typeof testimonials[0]; i: numbe
 function MarqueeStrip({ inView }: { inView: boolean }) {
   const words = ["TESTIMONIALS", "·", "CLIENT WORK", "·", "FEEDBACK", "·", "REVIEWS", "·"];
   const repeated = [...words, ...words, ...words, ...words];
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 300 });
+  const skewX = useTransform(smoothVelocity, [-1800, 1800], [-6, 6]);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -213,7 +220,7 @@ function MarqueeStrip({ inView }: { inView: boolean }) {
         marginBottom: "4rem",
       }}
     >
-      <div className="animate-marquee">
+      <motion.div className="animate-marquee" style={{ skewX }}>
         {repeated.map((w, i) => (
           <span key={i} style={{
             fontSize: "0.58rem", fontWeight: 600,
@@ -224,7 +231,7 @@ function MarqueeStrip({ inView }: { inView: boolean }) {
             {w}
           </span>
         ))}
-      </div>
+      </motion.div>
     </motion.div>
   );
 }
@@ -280,7 +287,8 @@ export default function Testimonials() {
             fontWeight: 900, lineHeight: 0.95,
             letterSpacing: "-0.03em",
           }}>
-            What people<br />are saying
+            <RevealLine trigger={inView} delay={0.06}>What people</RevealLine>
+            <RevealLine trigger={inView} delay={0.16}>are saying</RevealLine>
           </h2>
         </motion.div>
 

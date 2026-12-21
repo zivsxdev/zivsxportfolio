@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { ScrollRule, EXPO_EASE } from "@/components/MotionPrimitives";
 
 const projects = [
   {
@@ -57,8 +58,13 @@ const projects = [
 ];
 
 function ProjectRow({ project, index }: { project: typeof projects[0]; index: number }) {
-  const ref = useRef(null);
+  const ref = useRef<HTMLAnchorElement>(null);
   const inView = useInView(ref, { once: true, margin: "-6%" });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const numY = useTransform(scrollYProgress, [0, 1], [18, -18]);
 
   return (
     <motion.a
@@ -66,19 +72,39 @@ function ProjectRow({ project, index }: { project: typeof projects[0]; index: nu
       href={project.href}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 40 }}
+      data-cursor-label="VIEW"
+      initial={{ opacity: 0, y: 44 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
+      transition={{ duration: 0.85, ease: EXPO_EASE, delay: index * 0.06 }}
       style={{
         display: "block",
-        padding: "clamp(2rem, 5vw, 4rem) 0",
-        borderTop: "1px solid rgba(13,13,13,0.12)",
+        position: "relative",
+        padding: "clamp(2rem, 5vw, 4rem) clamp(0rem, 1.5vw, 1rem)",
         textDecoration: "none", color: "var(--ink)",
+        overflow: "hidden",
       }}
       whileHover="hover"
     >
+      <ScrollRule opacity={0.13} style={{ position: "absolute", top: 0, left: 0, right: 0 }} />
+
+      {/* Subtle hover background wash */}
+      <motion.div
+        aria-hidden="true"
+        variants={{ hover: { opacity: 1, scaleY: 1 } }}
+        initial={{ opacity: 0, scaleY: 0.96 }}
+        transition={{ duration: 0.4, ease: EXPO_EASE }}
+        style={{
+          position: "absolute",
+          inset: "1px 0 0 0",
+          background: "rgba(13,13,13,0.03)",
+          transformOrigin: "center",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+
       {/* Mobile layout: stacked. MD+: 3-col grid */}
-      <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}
+      <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", position: "relative", zIndex: 1 }}
         className="md:!grid md:!grid-cols-[60px_1fr_180px] md:!gap-12 md:!items-start">
 
         {/* Vertical category label — hidden on mobile */}
@@ -129,12 +155,16 @@ function ProjectRow({ project, index }: { project: typeof projects[0]; index: nu
         {/* Right meta */}
         <div style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}
           className="md:!flex-col md:!items-end md:!justify-between">
-          <span style={{
-            fontSize: "clamp(2rem, 6vw, 4rem)", fontWeight: 900,
-            opacity: 0.06, lineHeight: 1, letterSpacing: "-0.04em",
-          }}>
+          <motion.span
+            style={{
+              fontSize: "clamp(2rem, 6vw, 4rem)", fontWeight: 900,
+              opacity: 0.07, lineHeight: 1, letterSpacing: "-0.04em",
+              y: numY,
+              display: "inline-block",
+            }}
+          >
             {project.number}
-          </span>
+          </motion.span>
           <div style={{ textAlign: "right" }}>
             <p className="label-sm" style={{ opacity: 0.32 }}>{project.year}</p>
             <p style={{ fontSize: "0.72rem", opacity: 0.48, marginTop: "0.2rem" }}>{project.subtitle}</p>
@@ -183,7 +213,7 @@ export default function Projects() {
       </div>
       <div>
         {projects.map((p, i) => <ProjectRow key={p.number} project={p} index={i} />)}
-        <div style={{ borderTop: "1px solid rgba(13,13,13,0.12)" }} />
+        <ScrollRule opacity={0.13} />
       </div>
     </section>
   );

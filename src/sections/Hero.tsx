@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
+import { RevealLine, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 export default function Hero() {
   const [loaded, setLoaded] = useState(false);
@@ -13,12 +14,13 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const scrollOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const yTitle = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const yPhoto = useTransform(scrollYProgress, [0, 1], [0, -30]);
+  const scrollOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const yTitle = useTransform(scrollYProgress, [0, 1], [0, -110]);
+  const yPhoto = useTransform(scrollYProgress, [0, 1], [0, -55]);
+  const scalePhoto = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoaded(true), 2300);
+    const t = setTimeout(() => setLoaded(true), 1350);
     return () => clearTimeout(t);
   }, []);
 
@@ -60,17 +62,18 @@ export default function Hero() {
           bottom: 0,
           width: "min(58vw, 680px)",
           y: yPhoto,
+          scale: scalePhoto,
           opacity: scrollOpacity,
           pointerEvents: "none",
           zIndex: 0,
         }}
-        initial={{ opacity: 0, x: 40, filter: "blur(20px)" }}
+        initial={{ opacity: 0, x: 40, scale: 1.06, filter: "blur(14px)" }}
         animate={
           loaded
-            ? { opacity: 1, x: 0, filter: "blur(0px)" }
-            : { opacity: 0, x: 40, filter: "blur(20px)" }
+            ? { opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }
+            : { opacity: 0, x: 40, scale: 1.06, filter: "blur(14px)" }
         }
-        transition={{ duration: 1.6, delay: 0.4 }}
+        transition={{ duration: 1.25, delay: 0.2, ease: EXPO_EASE }}
       >
         <Image
           src="/hero3.jpg"
@@ -112,30 +115,24 @@ export default function Hero() {
           Mobile: full width, very large
           Desktop: maxWidth 58vw to leave room for photo
         */}
-        <motion.h1
+        <h1
           style={{
             color: "var(--ink)",
             lineHeight: 0.88,
             fontWeight: 900,
             letterSpacing: "-0.04em",
-            // mobile: full viewport width text
             fontSize: "clamp(5.5rem, 22vw, 16rem)",
-            // desktop: constrained to left side
             maxWidth: "min(58vw, 9999px)",
           }}
           className="md:max-w-[58vw] max-w-full"
-          initial={{ filter: "blur(60px)", opacity: 0, scale: 1.03 }}
-          animate={
-            loaded
-              ? { filter: "blur(0px)", opacity: 1, scale: 1 }
-              : { filter: "blur(60px)", opacity: 0, scale: 1.03 }
-          }
-          transition={{ duration: 1.6, delay: 0.1 }}
         >
-          port
-          <br />
-          folio
-        </motion.h1>
+          <RevealLine trigger={loaded} delay={0.05} duration={1.05}>
+            port
+          </RevealLine>
+          <RevealLine trigger={loaded} delay={0.18} duration={1.05}>
+            folio
+          </RevealLine>
+        </h1>
 
         {/* Desktop subtitle */}
         <motion.div
@@ -168,9 +165,16 @@ export default function Hero() {
               SAP ABAP Developer (S/4HANA, CDS, RAP, OData &amp; IDoc) &amp;
               Full-Stack Developer from Chhattisgarh, India.
             </p>
-            <motion.a href="#projects" style={linkStyle}>
-              View Work
-            </motion.a>
+            <Magnetic strength={0.3}>
+              <motion.a
+                href="#projects"
+                style={linkStyle}
+                whileHover={{ x: 3 }}
+                transition={{ duration: 0.25, ease: EXPO_EASE }}
+              >
+                View Work →
+              </motion.a>
+            </Magnetic>
           </div>
         </motion.div>
 
@@ -252,11 +256,21 @@ export default function Hero() {
         <div
           style={{
             width: "1px",
-            height: "60px",
-            background: "var(--ink)",
-            opacity: 0.18,
+            height: "64px",
+            background: "rgba(13,13,13,0.12)",
+            overflow: "hidden",
+            position: "relative",
           }}
-        />
+        >
+          <div
+            className="animate-scroll-line"
+            style={{
+              width: "100%",
+              height: "100%",
+              background: "var(--ink)",
+            }}
+          />
+        </div>
       </motion.div>
     </section>
   );

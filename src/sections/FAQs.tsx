@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
+import { RevealLine, ScrollRule, EXPO_EASE } from "@/components/MotionPrimitives";
 
 const faqs = [
   {
@@ -45,17 +46,22 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: index * 0.05 }}
       style={{ borderTop: "1px solid rgba(13,13,13,0.12)" }}>
-      <button onClick={() => setOpen(!open)} style={{
-        width: "100%", display: "flex",
-        justifyContent: "space-between", alignItems: "center",
-        padding: "1.35rem 0",
-        background: "none", border: "none", cursor: "pointer",
-        textAlign: "left", gap: "1.5rem",
-      }}>
+      <motion.button
+        onClick={() => setOpen(!open)}
+        whileHover={{ x: 6 }}
+        transition={{ duration: 0.28, ease: EXPO_EASE }}
+        style={{
+          width: "100%", display: "flex",
+          justifyContent: "space-between", alignItems: "center",
+          padding: "1.35rem 0",
+          background: "none", border: "none", cursor: "pointer",
+          textAlign: "left", gap: "1.5rem",
+        }}
+      >
         <span style={{ fontSize: "clamp(0.82rem, 2vw, 0.92rem)", fontWeight: 600, lineHeight: 1.45, textAlign: "left" }}>{q}</span>
-        <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.3 }}
+        <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.3, ease: EXPO_EASE }}
           style={{ fontSize: "1.1rem", opacity: 0.45, flexShrink: 0 }}>+</motion.span>
-      </button>
+      </motion.button>
       <AnimatePresence>
         {open && (
           <motion.div
@@ -84,8 +90,8 @@ export default function FAQs() {
     <section ref={ref} style={{
       padding: "clamp(3rem, 8vw, 4rem) var(--pad) clamp(4rem, 10vw, 8rem)",
       maxWidth: "1400px", margin: "0 auto",
-      borderTop: "1px solid rgba(13,13,13,0.1)",
     }}>
+      <ScrollRule opacity={0.12} style={{ marginBottom: "clamp(2.5rem, 6vw, 4rem)" }} />
       {/* Stack on mobile, 2-col md+ */}
       <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}
         className="md:!grid md:!grid-cols-[1fr_2fr] md:!gap-24 md:!items-start">
@@ -93,16 +99,14 @@ export default function FAQs() {
           <motion.p className="label-sm"
             initial={{ opacity: 0, y: 12 }}
             animate={inView ? { opacity: 0.38, y: 0 } : {}}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.7, ease: EXPO_EASE }}
             style={{ marginBottom: "1.5rem" }}>
             — FAQ
           </motion.p>
-          <motion.h2 className="display-md"
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}>
-            Common<br />Questions
-          </motion.h2>
+          <h2 className="display-md">
+            <RevealLine trigger={inView} delay={0.06}>Common</RevealLine>
+            <RevealLine trigger={inView} delay={0.16}>Questions</RevealLine>
+          </h2>
         </div>
         <div>
           {faqs.map((f, i) => <FAQItem key={i} q={f.q} a={f.a} index={i} />)}
