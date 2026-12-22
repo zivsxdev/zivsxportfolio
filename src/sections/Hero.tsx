@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Image from "next/image";
-import { RevealLine, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
+import { SplitTextReveal, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 export default function Hero() {
   const [loaded, setLoaded] = useState(false);
@@ -14,13 +14,17 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const scrollOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const yTitle = useTransform(scrollYProgress, [0, 1], [0, -110]);
-  const yPhoto = useTransform(scrollYProgress, [0, 1], [0, -55]);
-  const scalePhoto = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
+  const scrollOpacity = useTransform(smoothScroll, [0, 0.72], [1, 0]);
+  const yTitle = useTransform(smoothScroll, [0, 1], [0, -120]);
+  const scaleTitle = useTransform(smoothScroll, [0, 1], [1, 0.92]);
+  const xPort = useTransform(smoothScroll, [0, 1], ["0%", "-14%"]);
+  const xFolio = useTransform(smoothScroll, [0, 1], ["0%", "14%"]);
+  const yPhoto = useTransform(smoothScroll, [0, 1], [0, -70]);
+  const scalePhoto = useTransform(smoothScroll, [0, 1], [1, 1.12]);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoaded(true), 1350);
+    const t = setTimeout(() => setLoaded(true), 1200);
     return () => clearTimeout(t);
   }, []);
 
@@ -52,28 +56,28 @@ export default function Hero() {
         paddingTop: "60px",
       }}
     >
-      {/* PHOTO — desktop only, hidden on mobile */}
+      {/* PHOTO — full on desktop, subtle parallax watermark on mobile */}
       <motion.div
-        className="hidden md:block"
+        className="opacity-25 md:opacity-100"
         style={{
           position: "absolute",
           right: 0,
           top: 0,
           bottom: 0,
-          width: "min(58vw, 680px)",
+          width: "min(78vw, 680px)",
           y: yPhoto,
           scale: scalePhoto,
           opacity: scrollOpacity,
           pointerEvents: "none",
           zIndex: 0,
         }}
-        initial={{ opacity: 0, x: 40, scale: 1.06, filter: "blur(14px)" }}
+        initial={{ opacity: 0, x: 40, scale: 1.08, filter: "blur(14px)" }}
         animate={
           loaded
             ? { opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }
-            : { opacity: 0, x: 40, scale: 1.06, filter: "blur(14px)" }
+            : { opacity: 0, x: 40, scale: 1.08, filter: "blur(14px)" }
         }
-        transition={{ duration: 1.25, delay: 0.2, ease: EXPO_EASE }}
+        transition={{ duration: 1.25, delay: 0.15, ease: EXPO_EASE }}
       >
         <Image
           src="/hero3.jpg"
@@ -92,20 +96,22 @@ export default function Hero() {
       {/* ROW 1 — empty spacer */}
       <div />
 
-      {/* ROW 2 — title */}
+      {/* ROW 2 — title with horizontal split scroll exit */}
       <motion.div
         style={{
           y: yTitle,
+          scale: scaleTitle,
           opacity: scrollOpacity,
           position: "relative",
           zIndex: 2,
+          transformOrigin: "left center",
         }}
       >
         <motion.p
           className="label-sm"
           initial={{ opacity: 0, y: 12 }}
           animate={loaded ? { opacity: 0.4, y: 0 } : { opacity: 0, y: 12 }}
-          transition={{ delay: 0.3, duration: 0.9 }}
+          transition={{ delay: 0.25, duration: 0.9, ease: EXPO_EASE }}
           style={{ marginBottom: "clamp(0.75rem, 2vw, 1.5rem)" }}
         >
           ZIVSXDEV 2026
@@ -126,12 +132,12 @@ export default function Hero() {
           }}
           className="md:max-w-[58vw] max-w-full"
         >
-          <RevealLine trigger={loaded} delay={0.05} duration={1.05}>
-            port
-          </RevealLine>
-          <RevealLine trigger={loaded} delay={0.18} duration={1.05}>
-            folio
-          </RevealLine>
+          <motion.span style={{ display: "block", x: xPort, willChange: "transform" }}>
+            <SplitTextReveal text="port" trigger={loaded} delay={0.04} stagger={0.055} duration={0.95} />
+          </motion.span>
+          <motion.span style={{ display: "block", x: xFolio, willChange: "transform" }}>
+            <SplitTextReveal text="folio" trigger={loaded} delay={0.22} stagger={0.05} duration={0.95} />
+          </motion.span>
         </h1>
 
         {/* Desktop subtitle */}

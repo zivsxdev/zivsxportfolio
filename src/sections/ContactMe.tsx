@@ -1,13 +1,21 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { RevealLine, ScrollRule, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
+import { motion, useInView, useScroll, useTransform, useSpring } from "framer-motion";
+import { SplitTextReveal, ScrollRule, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 export default function ContactMe() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10%" });
   const [hovering, setHovering] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end end"],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
+  const headingScale = useTransform(smooth, [0, 1], [0.84, 1.02]);
+  const headingY = useTransform(smooth, [0, 1], [48, 0]);
 
   const handleBackToTop = () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -42,17 +50,22 @@ export default function ContactMe() {
       <div
         style={{ display: "flex", flexDirection: "column", gap: "3rem" }}
         className="md:!grid md:!grid-cols-2 md:!gap-24 md:!items-end">
-        {/* Big masked + interactive blur heading */}
+        {/* Big scroll-expanding 3D split heading */}
         <motion.h2
           className="display-xl"
           onHoverStart={() => setHovering(true)}
           onHoverEnd={() => setHovering(false)}
           style={{
+            scale: headingScale,
+            y: headingY,
+            transformOrigin: "left bottom",
             filter: hovering ? "blur(6px)" : "blur(0px)",
             transition: "filter 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
+            willChange: "transform",
           }}>
-          <RevealLine trigger={inView} delay={0.05} duration={1.0}>say</RevealLine>
-          <RevealLine trigger={inView} delay={0.18} duration={1.0}>hello.</RevealLine>
+          <SplitTextReveal text="say" trigger={inView} delay={0.05} stagger={0.06} duration={0.95} />
+          <br />
+          <SplitTextReveal text="hello." trigger={inView} delay={0.2} stagger={0.05} duration={0.95} />
         </motion.h2>
 
         {/* Contact details */}

@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll, useTransform, useSpring } from "framer-motion";
 import Image from "next/image";
-import { ScrollRule, EXPO_EASE } from "@/components/MotionPrimitives";
+import { ScrollRule, KineticMarquee, VelocitySkew, EXPO_EASE } from "@/components/MotionPrimitives";
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -26,7 +26,9 @@ export default function Intro() {
     target: photoRef,
     offset: ["start end", "end start"],
   });
-  const photoY = useTransform(photoProgress, [0, 1], ["-6%", "6%"]);
+  const smoothPhoto = useSpring(photoProgress, { stiffness: 140, damping: 26 });
+  const photoY = useTransform(smoothPhoto, [0, 1], ["-9%", "9%"]);
+  const photoScale = useTransform(smoothPhoto, [0, 0.5, 1], [1.16, 1.03, 1.1]);
 
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: 32 },
@@ -35,15 +37,45 @@ export default function Intro() {
   });
 
   return (
-    <section id="about" ref={ref} style={{
-      padding: "clamp(3rem, 8vw, 6rem) var(--pad) clamp(4rem, 10vw, 8rem)",
-      maxWidth: "1400px", margin: "0 auto",
-    }}>
+    <>
+      {/* Kinetic scroll-velocity & direction-reactive typography band */}
+      <div
+        style={{
+          borderTop: "1px solid rgba(13,13,13,0.1)",
+          borderBottom: "1px solid rgba(13,13,13,0.1)",
+          padding: "clamp(0.85rem, 2.5vw, 1.4rem) 0",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.25rem",
+          overflow: "hidden",
+        }}
+      >
+        <KineticMarquee
+          items={["SAP ABAP", "·", "S/4HANA", "·", "CDS VIEWS", "·", "RAP", "·", "ODATA", "·", "IDOC", "·"]}
+          baseSpeed={22}
+          fontSize="clamp(1.25rem, 5.5vw, 2.6rem)"
+          opacity={0.14}
+        />
+        <KineticMarquee
+          items={["MODULE POOL", "·", "SMARTFORMS", "·", "SAP HANA", "·", "NEXT.JS", "·", "TYPESCRIPT", "·", "REACT", "·"]}
+          baseSpeed={18}
+          reverse
+          outlined
+          fontSize="clamp(1.1rem, 4.5vw, 2.2rem)"
+          opacity={0.22}
+        />
+      </div>
+
+      <section id="about" ref={ref} style={{
+        padding: "clamp(3rem, 8vw, 6rem) var(--pad) clamp(4rem, 10vw, 8rem)",
+        maxWidth: "1400px", margin: "0 auto",
+      }}>
       <motion.p className="label-sm" {...fade(0)}
         style={{ opacity: 0.38, marginBottom: "clamp(2rem, 6vw, 4rem)" }}>
         — ABOUT
       </motion.p>
 
+      <VelocitySkew maxSkew={1.6}>
       <div
         style={{ display: "grid", gridTemplateColumns: "1fr", gap: "3rem" }}
         className="md:!grid-cols-3 md:!gap-16"
@@ -70,8 +102,10 @@ export default function Intro() {
             <motion.div
               style={{
                 position: "absolute",
-                inset: "-8% 0",
+                inset: "-10% 0",
                 y: photoY,
+                scale: photoScale,
+                willChange: "transform",
               }}
             >
               <Image src="/hero-img4.jpg" alt="Taukil Ahmed" fill
@@ -261,6 +295,8 @@ export default function Intro() {
           </Section>
         </motion.div>
       </div>
+      </VelocitySkew>
     </section>
+    </>
   );
 }

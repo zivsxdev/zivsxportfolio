@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useSpring, useTransform, useScroll, useVelocity } from "framer-motion";
-import { RevealLine } from "@/components/MotionPrimitives";
+import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { SplitTextReveal, ScrollPerspectiveCard, KineticMarquee } from "@/components/MotionPrimitives";
 
 const testimonials = [
   {
@@ -51,14 +51,16 @@ function TestimonialCard({ t, i, inView }: { t: typeof testimonials[0]; i: numbe
   };
 
   return (
-    <motion.div
-      data-cursor-label="FLIP"
-      initial={{ opacity: 0, y: 60, filter: "blur(12px)" }}
-      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-      transition={{ duration: 0.9, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
-      style={{ perspective: "1000px", cursor: "pointer" }}
-      onClick={() => setFlipped(!flipped)}
-    >
+    <ScrollPerspectiveCard>
+      <motion.div
+        data-cursor-label="FLIP"
+        whileTap={{ scale: 0.97 }}
+        initial={{ opacity: 0, y: 60, filter: "blur(12px)" }}
+        animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+        transition={{ duration: 0.9, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+        style={{ perspective: "1000px", cursor: "pointer" }}
+        onClick={() => setFlipped(!flipped)}
+      >
       <motion.div
         ref={cardRef}
         onMouseMove={handleMouseMove}
@@ -196,16 +198,12 @@ function TestimonialCard({ t, i, inView }: { t: typeof testimonials[0]; i: numbe
         </div>
       </motion.div>
     </motion.div>
+    </ScrollPerspectiveCard>
   );
 }
 
 function MarqueeStrip({ inView }: { inView: boolean }) {
   const words = ["TESTIMONIALS", "·", "CLIENT WORK", "·", "FEEDBACK", "·", "REVIEWS", "·"];
-  const repeated = [...words, ...words, ...words, ...words];
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 300 });
-  const skewX = useTransform(smoothVelocity, [-1800, 1800], [-6, 6]);
 
   return (
     <motion.div
@@ -216,22 +214,15 @@ function MarqueeStrip({ inView }: { inView: boolean }) {
         overflow: "hidden",
         borderTop: "1px solid rgba(13,13,13,0.1)",
         borderBottom: "1px solid rgba(13,13,13,0.1)",
-        padding: "0.65rem 0",
+        padding: "0.75rem 0",
         marginBottom: "4rem",
+        display: "flex",
+        flexDirection: "column",
+        gap: "0.25rem",
       }}
     >
-      <motion.div className="animate-marquee" style={{ skewX }}>
-        {repeated.map((w, i) => (
-          <span key={i} style={{
-            fontSize: "0.58rem", fontWeight: 600,
-            letterSpacing: "0.2em", textTransform: "uppercase",
-            opacity: 0.28, marginRight: "1.5rem",
-            whiteSpace: "nowrap",
-          }}>
-            {w}
-          </span>
-        ))}
-      </motion.div>
+      <KineticMarquee items={words} baseSpeed={26} fontSize="0.65rem" opacity={0.34} />
+      <KineticMarquee items={words} baseSpeed={20} reverse fontSize="0.65rem" opacity={0.2} />
     </motion.div>
   );
 }
@@ -287,8 +278,9 @@ export default function Testimonials() {
             fontWeight: 900, lineHeight: 0.95,
             letterSpacing: "-0.03em",
           }}>
-            <RevealLine trigger={inView} delay={0.06}>What people</RevealLine>
-            <RevealLine trigger={inView} delay={0.16}>are saying</RevealLine>
+            <SplitTextReveal text="What people" trigger={inView} delay={0.05} stagger={0.03} />
+            <br />
+            <SplitTextReveal text="are saying" trigger={inView} delay={0.18} stagger={0.03} />
           </h2>
         </motion.div>
 

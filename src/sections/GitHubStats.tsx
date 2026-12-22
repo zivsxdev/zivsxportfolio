@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import dynamic from "next/dynamic";
-import { RevealLine, ScrollRule, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
+import { SplitTextReveal, ScrollRule, ScrollPerspectiveCard, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 const GitHubCalendar = dynamic(
   () => import("react-github-calendar"),
@@ -36,8 +36,9 @@ export default function GitHubStats() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.85, ease: EXPO_EASE }}>
           <h2 className="display-md" style={{ marginBottom: "1.25rem" }}>
-            <RevealLine trigger={inView} delay={0.05}>GitHub</RevealLine>
-            <RevealLine trigger={inView} delay={0.14}>Activity</RevealLine>
+            <SplitTextReveal text="GitHub" trigger={inView} delay={0.04} stagger={0.04} />
+            <br />
+            <SplitTextReveal text="Activity" trigger={inView} delay={0.18} stagger={0.04} />
           </h2>
           <p style={{ fontSize: "clamp(0.75rem, 2vw, 0.8rem)", opacity: 0.52, lineHeight: 1.7, maxWidth: "320px" }}>
             Consistent contributions across open-source projects, personal experiments, and client work.
@@ -58,17 +59,19 @@ export default function GitHubStats() {
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-          style={{ overflowX: "auto" }}>
-          <GitHubCalendar
-            username="zivsxdev"
-            colorScheme="light"
-            theme={{ light: ["#e8e5e0", "#c5bdb3", "#9e9389", "#706860", "#3d3530"] }}
-          />
-        </motion.div>
+        <ScrollPerspectiveCard>
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.85, ease: EXPO_EASE, delay: 0.15 }}
+            style={{ overflowX: "auto" }}>
+            <GitHubCalendar
+              username="zivsxdev"
+              colorScheme="light"
+              theme={{ light: ["#e8e5e0", "#c5bdb3", "#9e9389", "#706860", "#3d3530"] }}
+            />
+          </motion.div>
+        </ScrollPerspectiveCard>
       </div>
     </section>
   );

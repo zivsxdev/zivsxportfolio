@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { RevealLine, ScrollRule, EXPO_EASE } from "@/components/MotionPrimitives";
+import { SplitTextReveal, ScrollRule, EXPO_EASE } from "@/components/MotionPrimitives";
 
 const faqs = [
   {
@@ -49,6 +49,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       <motion.button
         onClick={() => setOpen(!open)}
         whileHover={{ x: 6 }}
+        whileTap={{ scale: 0.99 }}
         transition={{ duration: 0.28, ease: EXPO_EASE }}
         style={{
           width: "100%", display: "flex",
@@ -65,10 +66,10 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ height: 0, opacity: 0, filter: "blur(6px)" }}
+            animate={{ height: "auto", opacity: 1, filter: "blur(0px)" }}
+            exit={{ height: 0, opacity: 0, filter: "blur(6px)" }}
+            transition={{ duration: 0.45, ease: EXPO_EASE }}
             style={{ overflow: "hidden" }}>
             <p style={{
               fontSize: "clamp(0.78rem, 2vw, 0.82rem)",
@@ -104,8 +105,9 @@ export default function FAQs() {
             — FAQ
           </motion.p>
           <h2 className="display-md">
-            <RevealLine trigger={inView} delay={0.06}>Common</RevealLine>
-            <RevealLine trigger={inView} delay={0.16}>Questions</RevealLine>
+            <SplitTextReveal text="Common" trigger={inView} delay={0.05} stagger={0.04} />
+            <br />
+            <SplitTextReveal text="Questions" trigger={inView} delay={0.18} stagger={0.035} />
           </h2>
         </div>
         <div>

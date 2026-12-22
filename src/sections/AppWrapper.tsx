@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Loader from "@/components/Loader";
 import CustomCursor from "@/components/CustomCursor";
-import { ScrollProgressBar } from "@/components/MotionPrimitives";
+import { ScrollProgressBar, ScrollHUD } from "@/components/MotionPrimitives";
 
 export default function AppWrapper({ children }: { children: React.ReactNode }) {
   const [loaderDone, setLoaderDone] = useState(false);
@@ -18,15 +18,19 @@ export default function AppWrapper({ children }: { children: React.ReactNode }) 
         const LenisClass = mod.default ?? mod.Lenis ?? mod;
         if (typeof LenisClass !== "function") return;
 
+        // Tuned for ultra-fluid mobile touch inertia + buttery desktop wheel glide
         const lenis = new LenisClass({
-          duration: 1.25,
+          lerp: 0.085,
+          duration: 1.3,
           easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
-          wheelMultiplier: 0.9,
-          touchMultiplier: 1.5,
+          syncTouch: true,
+          syncTouchLerp: 0.075,
+          touchInertiaMultiplier: 28,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 1.55,
         });
 
-        // Expose globally for smooth anchor & back-to-top navigation
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (window as any).__lenis = lenis;
 
@@ -46,7 +50,7 @@ export default function AppWrapper({ children }: { children: React.ReactNode }) 
           const target = document.querySelector(href);
           if (target) {
             e.preventDefault();
-            lenis.scrollTo(target, { offset: -40, duration: 1.35 });
+            lenis.scrollTo(target, { offset: -40, duration: 1.4 });
           }
         };
 
@@ -71,6 +75,7 @@ export default function AppWrapper({ children }: { children: React.ReactNode }) 
   return (
     <>
       <ScrollProgressBar />
+      <ScrollHUD />
       <CustomCursor />
       {!loaderDone && <Loader onComplete={() => setLoaderDone(true)} />}
       <div>{children}</div>

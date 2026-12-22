@@ -1,35 +1,34 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
-const EXPO: [number, number, number, number] = [0.76, 0, 0.24, 1];
+const SHUTTER_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
 export default function Loader({ onComplete }: { onComplete?: () => void }) {
   const [progress, setProgress] = useState(0);
-  const [exiting, setExiting] = useState(false);
+  const [split, setSplit] = useState(false);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1150;
+    const duration = 1050;
     let rafId: number;
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(1, elapsed / duration);
-      // Smooth easeOutQuart progression
       const eased = 1 - Math.pow(1 - t, 3);
       setProgress(Math.round(eased * 100));
 
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => setExiting(true), 120);
+        setTimeout(() => setSplit(true), 100);
         setTimeout(() => {
           setDone(true);
           onComplete?.();
-        }, 850);
+        }, 900);
       }
     };
 
@@ -40,79 +39,131 @@ export default function Loader({ onComplete }: { onComplete?: () => void }) {
   if (done) return null;
 
   return (
-    <AnimatePresence>
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 9998,
+        pointerEvents: split ? "none" : "auto",
+        overflow: "hidden",
+      }}
+    >
+      {/* Top Shutter */}
       <motion.div
-        initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
-        animate={
-          exiting
-            ? { clipPath: "inset(0% 0% 100% 0%)" }
-            : { clipPath: "inset(0% 0% 0% 0%)" }
-        }
-        transition={{ duration: 0.75, ease: EXPO }}
+        initial={{ y: "0%" }}
+        animate={split ? { y: "-100%" } : { y: "0%" }}
+        transition={{ duration: 0.8, ease: SHUTTER_EASE }}
         style={{
-          position: "fixed",
-          inset: 0,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "50.5%",
           backgroundColor: "#0d0d0d",
-          zIndex: 9998,
+          display: "flex",
+          alignItems: "flex-end",
+          justifyContent: "center",
+          overflow: "hidden",
+        }}
+      >
+        <motion.span
+          className="loader-text"
+          initial={{ y: "60%", opacity: 0, letterSpacing: "0.35em" }}
+          animate={
+            split
+              ? { y: "-40%", opacity: 0, letterSpacing: "0.06em" }
+              : { y: "50%", opacity: 1, letterSpacing: "0.1em" }
+          }
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          style={{ lineHeight: 1, userSelect: "none" }}
+        >
+          ZIVSXDEV
+        </motion.span>
+      </motion.div>
+
+      {/* Bottom Shutter */}
+      <motion.div
+        initial={{ y: "0%" }}
+        animate={split ? { y: "100%" } : { y: "0%" }}
+        transition={{ duration: 0.8, ease: SHUTTER_EASE }}
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "50.5%",
+          backgroundColor: "#0d0d0d",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-          padding: "var(--pad)",
+          justifyContent: "flex-start",
+          overflow: "hidden",
         }}
       >
-        <div style={{ overflow: "hidden" }}>
-          <motion.h1
-            className="loader-text"
-            initial={{ y: "105%", opacity: 0 }}
-            animate={
-              exiting
-                ? { y: "-105%", opacity: 0 }
-                : { y: "0%", opacity: 1 }
-            }
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            style={{ margin: 0, lineHeight: 1 }}
-          >
-            ZIVSXDEV
-          </motion.h1>
-        </div>
+        <motion.span
+          className="loader-text"
+          initial={{ y: "-60%", opacity: 0, letterSpacing: "0.35em" }}
+          animate={
+            split
+              ? { y: "40%", opacity: 0, letterSpacing: "0.06em" }
+              : { y: "-50%", opacity: 1, letterSpacing: "0.1em" }
+          }
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          style={{ lineHeight: 1, userSelect: "none" }}
+        >
+          ZIVSXDEV
+        </motion.span>
 
-        {/* Hairline progress track + counter */}
+        {/* Kinetic counter + hairline */}
         <motion.div
-          animate={{ opacity: exiting ? 0 : 1 }}
+          animate={{ opacity: split ? 0 : 1 }}
           transition={{ duration: 0.25 }}
           style={{
             position: "absolute",
-            bottom: "clamp(2rem, 5vw, 3.5rem)",
+            bottom: "clamp(1.75rem, 5vw, 3rem)",
             left: "var(--pad)",
             right: "var(--pad)",
             display: "flex",
             flexDirection: "column",
-            gap: "0.75rem",
+            gap: "0.65rem",
           }}
         >
           <div
             style={{
               display: "flex",
               justifyContent: "space-between",
-              alignItems: "center",
+              alignItems: "baseline",
               color: "#f0ede8",
-              opacity: 0.55,
-              fontSize: "0.62rem",
-              fontWeight: 600,
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
             }}
           >
-            <span>TAUKIL AHMED — PORTFOLIO</span>
-            <span style={{ fontVariantNumeric: "tabular-nums" }}>
-              {String(progress).padStart(3, "0")}%
+            <span
+              style={{
+                fontSize: "0.6rem",
+                fontWeight: 600,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                opacity: 0.5,
+              }}
+            >
+              TAUKIL AHMED · SAP ABAP &amp; FULL-STACK
+            </span>
+            <span
+              style={{
+                fontSize: "clamp(1.5rem, 5vw, 2.5rem)",
+                fontWeight: 900,
+                letterSpacing: "-0.04em",
+                fontVariantNumeric: "tabular-nums",
+                lineHeight: 1,
+                opacity: 0.9,
+              }}
+            >
+              {String(progress).padStart(3, "0")}
             </span>
           </div>
           <div
             style={{
               width: "100%",
-              height: "1px",
+              height: "1.5px",
               backgroundColor: "rgba(240,237,232,0.16)",
               overflow: "hidden",
             }}
@@ -122,12 +173,12 @@ export default function Loader({ onComplete }: { onComplete?: () => void }) {
                 width: `${progress}%`,
                 height: "100%",
                 backgroundColor: "#f0ede8",
-                transition: "width 0.08s linear",
+                transition: "width 0.06s linear",
               }}
             />
           </div>
         </motion.div>
       </motion.div>
-    </AnimatePresence>
+    </div>
   );
 }

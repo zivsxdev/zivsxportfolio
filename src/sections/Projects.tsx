@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { ScrollRule, EXPO_EASE } from "@/components/MotionPrimitives";
+import { motion, useInView, useScroll, useTransform, useSpring } from "framer-motion";
+import { ScrollRule, ScrollPerspectiveCard, EXPO_EASE } from "@/components/MotionPrimitives";
 
 const projects = [
   {
@@ -59,33 +59,34 @@ const projects = [
 
 function ProjectRow({ project, index }: { project: typeof projects[0]; index: number }) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-6%" });
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const numY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 150, damping: 26 });
+  const numY = useTransform(smooth, [0, 1], [32, -32]);
+  const numX = useTransform(smooth, [0, 1], [12, -12]);
 
   return (
-    <motion.a
-      ref={ref}
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-cursor-label="VIEW"
-      initial={{ opacity: 0, y: 44 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.85, ease: EXPO_EASE, delay: index * 0.06 }}
-      style={{
-        display: "block",
-        position: "relative",
-        padding: "clamp(2rem, 5vw, 4rem) clamp(0rem, 1.5vw, 1rem)",
-        textDecoration: "none", color: "var(--ink)",
-        overflow: "hidden",
-      }}
-      whileHover="hover"
-    >
-      <ScrollRule opacity={0.13} style={{ position: "absolute", top: 0, left: 0, right: 0 }} />
+    <ScrollPerspectiveCard>
+      <motion.a
+        ref={ref}
+        href={project.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cursor-label="VIEW"
+        whileHover="hover"
+        whileTap={{ scale: 0.985 }}
+        transition={{ duration: 0.3, ease: EXPO_EASE }}
+        style={{
+          display: "block",
+          position: "relative",
+          padding: "clamp(2rem, 5vw, 4rem) clamp(0rem, 1.5vw, 1rem)",
+          textDecoration: "none", color: "var(--ink)",
+          overflow: "hidden",
+        }}
+      >
+      <ScrollRule delay={index * 0.04} opacity={0.14} style={{ position: "absolute", top: 0, left: 0, right: 0 }} />
 
       {/* Subtle hover background wash */}
       <motion.div
@@ -157,10 +158,12 @@ function ProjectRow({ project, index }: { project: typeof projects[0]; index: nu
           className="md:!flex-col md:!items-end md:!justify-between">
           <motion.span
             style={{
-              fontSize: "clamp(2rem, 6vw, 4rem)", fontWeight: 900,
-              opacity: 0.07, lineHeight: 1, letterSpacing: "-0.04em",
+              fontSize: "clamp(2.2rem, 6vw, 4.5rem)", fontWeight: 900,
+              opacity: 0.08, lineHeight: 1, letterSpacing: "-0.04em",
               y: numY,
+              x: numX,
               display: "inline-block",
+              willChange: "transform",
             }}
           >
             {project.number}
@@ -185,6 +188,7 @@ function ProjectRow({ project, index }: { project: typeof projects[0]; index: nu
         </div>
       </div>
     </motion.a>
+    </ScrollPerspectiveCard>
   );
 }
 
