@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Loader from "@/components/Loader";
 import CustomCursor from "@/components/CustomCursor";
+import AmbientField from "@/components/AmbientField";
+import TouchRipple from "@/components/TouchRipple";
 import { ScrollProgressBar, ScrollHUD } from "@/components/MotionPrimitives";
 
 export default function AppWrapper({ children }: { children: React.ReactNode }) {
@@ -74,11 +76,13 @@ export default function AppWrapper({ children }: { children: React.ReactNode }) 
 
   return (
     <>
+      <AmbientField />
+      <TouchRipple />
       <ScrollProgressBar />
       <ScrollHUD />
       <CustomCursor />
       {!loaderDone && <Loader onComplete={() => setLoaderDone(true)} />}
-      <div>{children}</div>
+      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
     </>
   );
 }

@@ -524,3 +524,121 @@ export function Magnetic({
     </motion.div>
   );
 }
+
+/**
+ * Scroll-scrubbed word-by-word ink reveal (Apple / Studio Freight style).
+ * As you scroll through the paragraph, each word smoothly illuminates from 14% to 100% opacity.
+ */
+function ScrubWord({
+  word,
+  progress,
+  range,
+}: {
+  word: string;
+  progress: ReturnType<typeof useScroll>["scrollYProgress"];
+  range: [number, number];
+}) {
+  const opacity = useTransform(progress, range, [0.14, 0.92]);
+  const y = useTransform(progress, range, [4, 0]);
+  return (
+    <motion.span
+      style={{
+        display: "inline-block",
+        marginRight: "0.3em",
+        opacity,
+        y,
+        willChange: "opacity, transform",
+      }}
+    >
+      {word}
+    </motion.span>
+  );
+}
+
+export function ScrubbedText({
+  text,
+  style,
+  className,
+}: {
+  text: string;
+  style?: CSSProperties;
+  className?: string;
+}) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.92", "end 0.55"],
+  });
+
+  const words = text.split(" ");
+  return (
+    <p ref={ref} className={className} style={{ ...style }}>
+      {words.map((word, i) => {
+        const start = i / words.length;
+        const end = Math.min(1, start + 1 / words.length + 0.08);
+        return (
+          <ScrubWord
+            key={`${word}-${i}`}
+            word={word}
+            progress={scrollYProgress}
+            range={[start, end]}
+          />
+        );
+      })}
+    </p>
+  );
+}
+
+/**
+ * Giant scroll-driven horizontal parallax watermark band behind sections.
+ */
+export function ScrollGhostTitle({
+  text,
+  direction = 1,
+  opacity = 0.04,
+}: {
+  text: string;
+  direction?: 1 | -1;
+  opacity?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+  const x = useTransform(
+    smooth,
+    [0, 1],
+    direction === 1 ? ["-12%", "12%"] : ["12%", "-12%"]
+  );
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      style={{
+        overflow: "hidden",
+        width: "100%",
+        pointerEvents: "none",
+        userSelect: "none",
+      }}
+    >
+      <motion.div
+        style={{
+          x,
+          fontSize: "clamp(4rem, 16vw, 13rem)",
+          fontWeight: 900,
+          letterSpacing: "-0.04em",
+          lineHeight: 0.85,
+          whiteSpace: "nowrap",
+          opacity,
+          willChange: "transform",
+          textTransform: "uppercase",
+        }}
+      >
+        {text}
+      </motion.div>
+    </div>
+  );
+}

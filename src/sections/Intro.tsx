@@ -3,7 +3,14 @@
 import { useRef } from "react";
 import { motion, useInView, useScroll, useTransform, useSpring } from "framer-motion";
 import Image from "next/image";
-import { ScrollRule, KineticMarquee, VelocitySkew, EXPO_EASE } from "@/components/MotionPrimitives";
+import {
+  ScrollRule,
+  KineticMarquee,
+  VelocitySkew,
+  ScrubbedText,
+  ScrollGhostTitle,
+  EXPO_EASE,
+} from "@/components/MotionPrimitives";
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -68,10 +75,13 @@ export default function Intro() {
 
       <section id="about" ref={ref} style={{
         padding: "clamp(3rem, 8vw, 6rem) var(--pad) clamp(4rem, 10vw, 8rem)",
-        maxWidth: "1400px", margin: "0 auto",
+        maxWidth: "1400px", margin: "0 auto", position: "relative", overflow: "hidden",
       }}>
+      <div style={{ position: "absolute", top: "clamp(1rem, 4vw, 2.5rem)", left: 0, right: 0, zIndex: 0 }}>
+        <ScrollGhostTitle text="TAUKIL AHMED · SAP ABAP" direction={1} opacity={0.035} />
+      </div>
       <motion.p className="label-sm" {...fade(0)}
-        style={{ opacity: 0.38, marginBottom: "clamp(2rem, 6vw, 4rem)" }}>
+        style={{ opacity: 0.38, marginBottom: "clamp(2rem, 6vw, 4rem)", position: "relative", zIndex: 1 }}>
         — ABOUT
       </motion.p>
 
@@ -139,16 +149,12 @@ export default function Intro() {
           </div>
         </motion.div>
 
-        {/* Col 2: Bio + experience + education */}
+        {/* Col 2: Scrubbed Bio + experience + education */}
         <motion.div {...fade(0.1)}>
-          <p style={{ fontSize: "clamp(0.82rem, 2vw, 0.95rem)", lineHeight: 1.75, opacity: 0.72, marginBottom: "2.5rem" }}>
-            Entry-level SAP ABAP Developer with hands-on training in Classical, Interactive and ALV reports,
-            Module Pool (Dynpro) programming, SmartForms, Data Dictionary (DDIC) and RFC-enabled function modules,
-            using Open SQL on SAP HANA with SAP MM and SD data (Purchase Orders, Sales Orders, financial documents).
-            Familiar with S/4HANA development concepts: CDS Views, RAP, OData services and IDoc integration.
-            Built AutoServe, an end-to-end Module Pool application, and a SmartForms Purchase Order print automation.
-            Self-taught full-stack developer (React, Next.js, Node.js, TypeScript, Python). TCS iON NQT (IT) score: 1955.84 / 3000.
-          </p>
+          <ScrubbedText
+            text="Entry-level SAP ABAP Developer with hands-on training in Classical, Interactive and ALV reports, Module Pool (Dynpro) programming, SmartForms, Data Dictionary (DDIC) and RFC-enabled function modules, using Open SQL on SAP HANA with SAP MM and SD data (Purchase Orders, Sales Orders, financial documents). Familiar with S/4HANA development concepts: CDS Views, RAP, OData services and IDoc integration. Built AutoServe, an end-to-end Module Pool application, and a SmartForms Purchase Order print automation. Self-taught full-stack developer (React, Next.js, Node.js, TypeScript, Python). TCS iON NQT (IT) score: 1955.84 / 3000."
+            style={{ fontSize: "clamp(0.84rem, 2.1vw, 0.96rem)", lineHeight: 1.75, marginBottom: "2.5rem", fontWeight: 500 }}
+          />
 
           <Section label="EXPERIENCE">
             {[

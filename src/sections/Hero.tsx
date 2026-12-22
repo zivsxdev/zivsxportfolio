@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Image from "next/image";
+import DecryptedText from "@/components/DecryptedText";
 import { SplitTextReveal, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 export default function Hero() {
@@ -16,12 +17,13 @@ export default function Hero() {
 
   const smoothScroll = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
   const scrollOpacity = useTransform(smoothScroll, [0, 0.72], [1, 0]);
-  const yTitle = useTransform(smoothScroll, [0, 1], [0, -120]);
-  const scaleTitle = useTransform(smoothScroll, [0, 1], [1, 0.92]);
-  const xPort = useTransform(smoothScroll, [0, 1], ["0%", "-14%"]);
-  const xFolio = useTransform(smoothScroll, [0, 1], ["0%", "14%"]);
-  const yPhoto = useTransform(smoothScroll, [0, 1], [0, -70]);
-  const scalePhoto = useTransform(smoothScroll, [0, 1], [1, 1.12]);
+  const yTitle = useTransform(smoothScroll, [0, 1], [0, -140]);
+  const scaleTitle = useTransform(smoothScroll, [0, 1], [1, 0.86]);
+  const rotateXTitle = useTransform(smoothScroll, [0, 1], [0, 14]);
+  const xPort = useTransform(smoothScroll, [0, 1], ["0%", "-18%"]);
+  const xFolio = useTransform(smoothScroll, [0, 1], ["0%", "18%"]);
+  const yPhoto = useTransform(smoothScroll, [0, 1], [0, -85]);
+  const scalePhoto = useTransform(smoothScroll, [0, 1], [1, 1.16]);
 
   useEffect(() => {
     const t = setTimeout(() => setLoaded(true), 1200);
@@ -96,25 +98,31 @@ export default function Hero() {
       {/* ROW 1 — empty spacer */}
       <div />
 
-      {/* ROW 2 — title with horizontal split scroll exit */}
+      {/* ROW 2 — title with 3D zoom-through + horizontal split scroll exit */}
+      <div style={{ perspective: "1000px", position: "relative", zIndex: 2 }}>
       <motion.div
         style={{
           y: yTitle,
           scale: scaleTitle,
+          rotateX: rotateXTitle,
           opacity: scrollOpacity,
-          position: "relative",
-          zIndex: 2,
           transformOrigin: "left center",
+          willChange: "transform, opacity",
         }}
       >
         <motion.p
           className="label-sm"
           initial={{ opacity: 0, y: 12 }}
-          animate={loaded ? { opacity: 0.4, y: 0 } : { opacity: 0, y: 12 }}
+          animate={loaded ? { opacity: 0.45, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ delay: 0.25, duration: 0.9, ease: EXPO_EASE }}
           style={{ marginBottom: "clamp(0.75rem, 2vw, 1.5rem)" }}
         >
-          ZIVSXDEV 2026
+          <DecryptedText
+            text="ZIVSXDEV — 2026"
+            animateOn="view"
+            sequential
+            speed={38}
+          />
         </motion.p>
 
         {/* 
@@ -213,6 +221,7 @@ export default function Hero() {
           </motion.a>
         </motion.div>
       </motion.div>
+      </div>
 
       {/* ROW 3 — category labels */}
       <motion.div

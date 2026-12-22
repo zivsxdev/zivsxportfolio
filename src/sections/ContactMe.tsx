@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, useScroll, useTransform, useSpring } from "framer-motion";
-import { SplitTextReveal, ScrollRule, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
+import { SplitTextReveal, ScrollRule, ScrollGhostTitle, Magnetic, EXPO_EASE } from "@/components/MotionPrimitives";
 
 export default function ContactMe() {
   const ref = useRef<HTMLElement>(null);
@@ -14,8 +14,10 @@ export default function ContactMe() {
     offset: ["start end", "end end"],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
-  const headingScale = useTransform(smooth, [0, 1], [0.84, 1.02]);
-  const headingY = useTransform(smooth, [0, 1], [48, 0]);
+  const headingScale = useTransform(smooth, [0, 1], [0.82, 1.03]);
+  const headingY = useTransform(smooth, [0, 1], [56, 0]);
+  const headingRotateX = useTransform(smooth, [0, 1], [18, 0]);
+  const headingTracking = useTransform(smooth, [0, 1], ["0.06em", "-0.04em"]);
 
   const handleBackToTop = () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -35,8 +37,13 @@ export default function ContactMe() {
         padding: "clamp(3rem, 8vw, 6rem) var(--pad) clamp(5rem, 12vw, 10rem)",
         maxWidth: "1400px",
         margin: "0 auto",
+        position: "relative",
+        overflow: "hidden",
       }}>
-      <ScrollRule opacity={0.12} style={{ marginBottom: "clamp(2.5rem, 6vw, 4rem)" }} />
+      <div style={{ position: "absolute", top: "clamp(2rem, 6vw, 4rem)", left: 0, right: 0, zIndex: 0 }}>
+        <ScrollGhostTitle text="CONNECT · COLLABORATE · BUILD" direction={-1} opacity={0.035} />
+      </div>
+      <ScrollRule opacity={0.12} style={{ marginBottom: "clamp(2.5rem, 6vw, 4rem)", position: "relative", zIndex: 1 }} />
       <motion.p
         className="label-sm"
         initial={{ opacity: 0, y: 12 }}
@@ -51,6 +58,7 @@ export default function ContactMe() {
         style={{ display: "flex", flexDirection: "column", gap: "3rem" }}
         className="md:!grid md:!grid-cols-2 md:!gap-24 md:!items-end">
         {/* Big scroll-expanding 3D split heading */}
+        <div style={{ perspective: "900px" }}>
         <motion.h2
           className="display-xl"
           onHoverStart={() => setHovering(true)}
@@ -58,6 +66,8 @@ export default function ContactMe() {
           style={{
             scale: headingScale,
             y: headingY,
+            rotateX: headingRotateX,
+            letterSpacing: headingTracking,
             transformOrigin: "left bottom",
             filter: hovering ? "blur(6px)" : "blur(0px)",
             transition: "filter 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
@@ -67,6 +77,7 @@ export default function ContactMe() {
           <br />
           <SplitTextReveal text="hello." trigger={inView} delay={0.2} stagger={0.05} duration={0.95} />
         </motion.h2>
+        </div>
 
         {/* Contact details */}
         <motion.div
